@@ -4,9 +4,10 @@ import streamlit as st
 from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
 
-# Download NLTK data if not present
-nltk.download('punkt')
-nltk.download('stopwords')
+# Download NLTK resources (needed for Streamlit Cloud)
+nltk.download('punkt', quiet=True)
+nltk.download('punkt_tab', quiet=True)
+nltk.download('stopwords', quiet=True)
 
 # Initialize
 ps = PorterStemmer()
@@ -21,7 +22,7 @@ with open('model.pkl', 'rb') as f:
     model = pickle.load(f)
 
 
-# Text preprocessing function
+# Text preprocessing
 def transform_text(text):
 
     # Lowercase
@@ -51,7 +52,6 @@ st.title("📩 Email / SMS Spam Classifier")
 st.write("Enter a message below to check whether it is **Spam** or **Not Spam**.")
 
 input_sms = st.text_area("✉️ Enter your message")
-
 
 # Predict button
 if st.button("Predict"):
